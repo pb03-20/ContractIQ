@@ -1,0 +1,14 @@
+{"question": "What are the payment terms for invoices?", "contract": "master_services_agreement.md", "relevant_sections": ["3.2"], "answer_contains": ["90 days"]}
+{"question": "Can either party terminate the agreement, and how?", "contract": "master_services_agreement.md", "relevant_sections": ["4.3"], "answer_contains": ["material breach", "30 days"]}
+{"question": "Who owns the deliverables?", "contract": "master_services_agreement.md", "relevant_sections": ["6.1"], "answer_contains": ["customer"]}
+{"question": "How quickly must a personal data breach be reported?", "contract": "master_services_agreement.md", "relevant_sections": ["8.1"], "answer_contains": ["72 hours"]}
+{"question": "Does the services agreement renew automatically?", "contract": "master_services_agreement.md", "relevant_sections": ["4.2"], "answer_contains": ["one-year"]}
+{"question": "What interest applies to late payments?", "contract": "master_services_agreement.md", "relevant_sections": ["3.3"], "answer_contains": ["1%"]}
+{"question": "How long do confidentiality obligations last after termination of the services agreement?", "contract": "master_services_agreement.md", "relevant_sections": ["5.2"], "answer_contains": ["five"]}
+{"question": "What is the maximum total liability under the services agreement?", "contract": "master_services_agreement.md", "relevant_sections": ["7.1"], "answer_contains": ["twelve"]}
+{"question": "What must the recipient do if it discovers an unauthorised disclosure?", "contract": "mutual_nda.md", "relevant_sections": ["3.3"], "answer_contains": ["5 days"]}
+{"question": "Which law governs the NDA?", "contract": "mutual_nda.md", "relevant_sections": ["7.1"], "answer_contains": ["england"]}
+{"question": "How long does the NDA remain in force?", "contract": "mutual_nda.md", "relevant_sections": ["5.1"], "answer_contains": ["three"]}
+{"question": "Within how many days must confidential information be returned on request?", "contract": "mutual_nda.md", "relevant_sections": ["4.1"], "answer_contains": ["10 days"]}
+{"question": "What is the CEO's salary?", "answerable": false}
+{"question": "Where is the company holiday party held?", "answerable": false}

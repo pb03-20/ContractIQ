@@ -1,0 +1,45 @@
+# Company contract policy. Edit freely; reloaded on service start.
+rules:
+  - id: payment-terms-max-60
+    type: max_days
+    scope: '\b(payment|invoice|pay)\w*\b'
+    max: 60
+    severity: high
+    message: Payment terms longer than 60 days
+
+  - id: liability-cap-required
+    type: required
+    pattern: '\blimitation of liability\b|\bliability\b.{0,200}\b(shall not exceed|limited to|cap)\b'
+    severity: high
+    message: No limitation-of-liability clause found
+
+  - id: no-unlimited-liability
+    type: forbidden
+    pattern: '\bunlimited liability\b|\bliability\b.{0,80}\bshall be unlimited\b'
+    severity: high
+    message: Contract accepts unlimited liability
+
+  - id: confidentiality-required
+    type: required
+    pattern: '\bconfidential'
+    severity: medium
+    message: No confidentiality clause found
+
+  - id: governing-law-required
+    type: required
+    pattern: '\bgoverning law\b|\bgoverned by the laws? of\b'
+    severity: medium
+    message: No governing-law clause found
+
+  - id: auto-renewal-needs-notice
+    type: forbidden
+    pattern: '\b(automatically renew|auto-?renew)'
+    unless: '\bnotice\b.{0,80}\b(non-?renewal|not to renew|prior to)'
+    severity: medium
+    message: Auto-renewal without an opt-out notice window
+
+  - id: no-exclusivity
+    type: forbidden
+    pattern: '\bexclusive (supplier|provider|vendor)\b|\bshall not (engage|procure from) any other\b'
+    severity: low
+    message: Exclusivity commitment needs legal approval

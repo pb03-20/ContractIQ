@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: contractiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-contractiq}
+      POSTGRES_DB: contractiq
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contractiq"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${CONTRACTIQ_PORT:-8000}:8000"
+    environment:
+      CONTRACTIQ_DATABASE_URL: postgresql+psycopg2://contractiq:${POSTGRES_PASSWORD:-contractiq}@db:5432/contractiq
+      CONTRACTIQ_INDEX_DIR: /app/data/index
+      CONTRACTIQ_LLM_BACKEND: ${CONTRACTIQ_LLM_BACKEND:-hf-local}
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - indexdata:/app/data
+      - hfcache:/app/.hf   # downloaded models survive restarts
+
+volumes:
+  pgdata:
+  indexdata:
+  hfcache:

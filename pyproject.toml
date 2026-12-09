@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contractiq"
+version = "0.1.0"
+description = "Agentic RAG over company contracts: cited answers, obligations and policy-rule checks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6,<3",
+    "sqlalchemy>=2.0,<3",
+    "numpy>=1.24,<2",
+    "rank-bm25>=0.2.2",
+    "pymupdf>=1.23",
+    "pyyaml>=6",
+    "langgraph>=0.2,<1",
+]
+
+[project.optional-dependencies]
+# BGE embeddings + FAISS + cross-encoder reranker + local Hugging Face LLM.
+ml = ["torch>=2.1", "sentence-transformers>=2.7", "transformers>=4.41,<5", "faiss-cpu>=1.7.4", "accelerate>=0.26"]
+# Hosted Hugging Face Inference API instead of a local LLM.
+hf-api = ["huggingface_hub>=0.23"]
+postgres = ["psycopg2-binary>=2.9"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+contractiq = "contractiq.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["contractiq*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
